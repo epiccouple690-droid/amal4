@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Choice 🌹</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink-bg: #ffdde1;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --accent-pink: #ff758c;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Segoe UI', cursive, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Creative Frosted Glass Card */
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            text-align: center;
+            width: 80%;
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Horizontal Layout */
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #run-btn {
+            background-color: #f8d7da;
+            color: #842029;
+            z-index: 100;
+        }
+
+        #stay-btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        #stay-btn:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        /* Final Page Styling */
+        #final-page {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .congrats-card {
+            font-size: 1.5rem;
+            color: #d63384;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <h1>Chose your path... ✨</h1>
+        <div class="btn-wrapper">
+            <!-- Option 1: The Runner -->
+            <button id="run-btn">Nedfal 3elih 🙂</button>
+            
+            <!-- Option 2: The Choice -->
+            <button id="stay-btn">Nesalam elih onb9a neshof fih 👀🌹</button>
+        </div>
+    </div>
+
+    <div id="final-page" class="container">
+        <div class="congrats-card">
+            <div style="font-size: 4rem;">🎉</div>
+            fi nihayaty l9isa isjtama3a <br>
+            <strong>batman wa spider man 🕷️🦇</strong>
+        </div>
+    </div>
+
+    <script>
+        const runBtn = document.getElementById('run-btn');
+        const stayBtn = document.getElementById('stay-btn');
+        const mainCard = document.getElementById('main-card');
+        const finalPage = document.getElementById('final-page');
+
+        // Move button away logic
+        const runaway = () => {
+            const padding = 50;
+            const maxX = window.innerWidth - runBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - runBtn.offsetHeight - padding;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            runBtn.style.position = 'fixed';
+            runBtn.style.left = randomX + 'px';
+            runBtn.style.top = randomY + 'px';
+        };
+
+        runBtn.addEventListener('mouseover', runaway);
+        runBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            runaway();
+        });
+
+        // Success logic
+        stayBtn.addEventListener('click', () => {
+            mainCard.style.display = 'none';
+            finalPage.style.display = 'block';
+            
+            // Celebration
+            const end = Date.now() + (3 * 1000);
+            const colors = ['#ff758c', '#ffffff', '#ffced6'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+
+        // Bonus: Create floating decorative hearts
+        for(let i=0; i<15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
